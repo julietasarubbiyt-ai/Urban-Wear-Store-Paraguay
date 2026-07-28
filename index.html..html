@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Inter:wght@400;500;600;700;800&amp;family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E7E7E9;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#8C2F3D;text-decoration:none}
+a:hover{color:#C9A15A}
+button{font-family:'Inter',system-ui,sans-serif}
+::-webkit-scrollbar{display:none}
+@keyframes uwsFadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes uwsCardIn{from{opacity:0;transform:translateY(14px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes uwsBadgePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes uwsMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#E7E7E9;padding:44px 20px;box-sizing:border-box;">
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="402,874">
+
+<div style="position:relative;height:100%;overflow:hidden;background:#fff;">
+  <div style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;">
+
+    <div style="position:sticky;top:0;z-index:30;">
+      <div style="background:linear-gradient(90deg,#C9A15A,#8C2F3D);padding:46px 0 8px;overflow:hidden;white-space:nowrap;">
+        <div style="display:inline-flex;animation:uwsMarquee 14s linear infinite;">
+          <span style="color:#fff;font-size:9.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding-right:40px;">ENVÍOS A TODO EL PAÍS &nbsp;·&nbsp; NUEVOS DROPS CADA SEMANA</span>
+          <span style="color:#fff;font-size:9.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding-right:40px;">ENVÍOS A TODO EL PAÍS &nbsp;·&nbsp; NUEVOS DROPS CADA SEMANA</span>
+        </div>
+      </div>
+      <div style="background:#5C1220;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;">
+        <sc-if value="{{ isBackView }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ goBack }}" style="background:none;border:none;padding:6px;display:flex;align-items:center;cursor:pointer;transition:transform .15s ease;" style-active="transform:scale(0.85);">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12.5 3L6 10l6.5 7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+        </sc-if>
+        <sc-if value="{{ isMenuView }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ toggleMenu }}" style="background:none;border:none;padding:6px;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:transform .15s ease;" style-active="transform:scale(0.85);">
+            <span style="display:block;width:20px;height:2px;background:#fff;border-radius:2px;"></span>
+            <span style="display:block;width:20px;height:2px;background:#fff;border-radius:2px;"></span>
+          </button>
+        </sc-if>
+        <div onClick="{{ goHome }}" style="font-family:'Archivo Black',sans-serif;font-size:12.5px;letter-spacing:0.03em;color:#fff;cursor:pointer;white-space:nowrap;">URBAN WEAR STORE</div>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <svg onClick="{{ goSearch }}" width="18" height="18" viewBox="0 0 19 19" fill="none" style="cursor:pointer;"><circle cx="8.2" cy="8.2" r="6.2" stroke="#fff" stroke-width="1.6"></circle><path d="M13 13l4.5 4.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path></svg>
+          <svg onClick="{{ goFavorites }}" width="18" height="16" viewBox="0 0 19 17" fill="none" style="cursor:pointer;"><path d="M9.5 16S1 10.6 1 5.4C1 2.6 3.1 1 5.4 1c1.6 0 3.1.9 4.1 2.4C10.5 1.9 12 1 13.6 1 15.9 1 18 2.6 18 5.4 18 10.6 9.5 16 9.5 16z" stroke="#fff" stroke-width="1.5"></path></svg>
+          <div onClick="{{ toggleCart }}" style="position:relative;cursor:pointer;transition:transform .15s ease;" style-active="transform:scale(0.85);">
+            <svg width="18" height="18" viewBox="0 0 19 19" fill="none"><path d="M2 5h15l-1.4 9.4a2 2 0 01-2 1.6H5.4a2 2 0 01-2-1.6L2 5z" stroke="#fff" stroke-width="1.5"></path><path d="M6 5V4a3.5 3.5 0 017 0v1" stroke="#fff" stroke-width="1.5"></path></svg>
+            <sc-if value="{{ hasCartItems }}" hint-placeholder-val="{{ false }}">
+              <span style="position:absolute;top:-7px;right:-8px;background:#8C2F3D;color:#fff;font-size:9px;font-weight:800;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;">{{ cartCount }}</span>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+      <sc-if value="{{ isCatalog }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fff;display:flex;gap:8px;padding:12px 16px;overflow-x:auto;border-bottom:1px solid #eee;">
+          <sc-for list="{{ catalogChips }}" as="chip" hint-placeholder-count="6">
+            <button onClick="{{ chip.onClick }}" style="{{ chip.style }}" style-active="transform:scale(0.94);">{{ chip.label }}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <div style="animation:uwsFadeIn .4s ease both;">
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <div onClick="{{ goDenim }}" style="position:relative;height:230px;overflow:hidden;background:repeating-linear-gradient(135deg,#e2e2e2 0 12px,#ececec 12px 24px);display:flex;align-items:flex-end;cursor:pointer;">
+          <div style="position: absolute; inset: 0; background: url(&quot;./whatsapp-image-2026-07-28-at-10-29-49-ms41fv5x-9h96.jpeg&quot;) center / cover no-repeat; transition:transform .5s ease;" style-hover="transform:scale(1.06);"></div>
+          <div style="position:relative;padding:18px;color:#fff;">
+            
+            <h2 style="font-family:'Archivo Black',sans-serif;font-size:19px;line-height:1.15;margin:0 0 10px;text-transform:uppercase;">JEANS WIDE LEG &amp; FLARE JEANS</h2>
+            <span style="display:inline-block;background:#fff;color:#5C1220;font-size:11px;font-weight:800;padding:9px 16px;border-radius:999px;text-transform:uppercase;letter-spacing:0.03em;transition:transform .15s ease;" style-active="transform:scale(0.94);">Ver Colección Denim</span>
+          </div>
+        </div>
+        <div onClick="{{ goTops }}" style="position:relative;height:230px;overflow:hidden;background:repeating-linear-gradient(135deg,#eee 0 12px,#f6f6f6 12px 24px);display:flex;align-items:flex-end;cursor:pointer;">
+          <div style="position: absolute; inset: 0; background: url(&quot;./whatsapp-image-2026-07-28-at-10-33-18-ms41kio5-q1oc.jpeg&quot;) center / cover no-repeat; transition:transform .5s ease;" style-hover="transform:scale(1.06);"></div>
+          <div style="position:relative;padding:18px;color:#fff;">
+            
+            <h2 style="font-family:'Archivo Black',sans-serif;font-size:19px;line-height:1.15;margin:0 0 10px;text-transform:uppercase;">Just Dropped: Corsets &amp; Crops</h2>
+            <span style="display:inline-block;background:linear-gradient(90deg,#C9A15A,#8C2F3D);color:#fff;font-size:11px;font-weight:800;padding:9px 16px;border-radius:999px;text-transform:uppercase;letter-spacing:0.03em;transition:transform .15s ease;" style-active="transform:scale(0.94);">Comprar Ahora</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#5C1220;padding:44px 24px;text-align:center;position:relative;overflow:hidden;">
+        <svg width="220" height="160" viewBox="0 0 220 160" fill="none" style="position:absolute;top:-20px;left:-30px;opacity:0.16;"><path d="M10 80C40 60 55 40 60 15M60 15C65 40 85 55 115 60M60 15C50 35 30 45 5 45M60 15C75 30 78 55 70 90M60 15C48 30 45 55 55 85" stroke="#fff" stroke-width="1.2" stroke-linecap="round"></path></svg>
+        <svg width="180" height="140" viewBox="0 0 180 140" fill="none" style="position:absolute;bottom:-25px;right:-25px;opacity:0.14;transform:rotate(200deg);"><path d="M10 80C40 60 55 40 60 15M60 15C65 40 85 55 115 60M60 15C50 35 30 45 5 45M60 15C75 30 78 55 70 90" stroke="#fff" stroke-width="1.2" stroke-linecap="round"></path></svg>
+        <p style="font-family:'Archivo Black',sans-serif;color:#fff;font-size:22px;line-height:1.25;margin:0 0 10px;text-transform:uppercase;position:relative;">BIENVENIDAS AL MUNDO DE URBAN WEAR STORE</p>
+        <p style="color:rgba(255,255,255,0.55);font-size:13px;margin:0;position:relative;">EL MUNDO DE LAS GIRLS</p>
+      </div>
+
+      <div style="padding:28px 16px 8px;">
+        <h3 style="font-family:'Archivo Black',sans-serif;font-size:18px;margin:0 0 4px;color:#5C1220;">NEW ARRIVALS</h3>
+        <p style="font-size:12.5px;color:#6b7280;margin:0 0 16px;">Te vas a ver bien con esto.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <sc-for list="{{ homeProducts }}" as="p" hint-placeholder-count="4">
+<div style="position:relative;background:#F3F4F6;border-radius:2px;overflow:hidden;animation:uwsCardIn .45s ease both;animation-delay:calc({{ $index }} * 70ms);">
+<div onClick="{{ p.onOpen }}" style="{{ p.imageStyle }}" style-hover="transform:scale(1.03);box-shadow:0 6px 18px rgba(0,0,0,0.12);">
+                <sc-if value="{{ p.showLabel }}" hint-placeholder-val="{{ true }}">
+                  <span style="font-family:ui-monospace,monospace;font-size:8.5px;color:#9aa0a8;text-align:center;padding:0 10px;">{{ p.imgLabel }}</span>
+                </sc-if>
+                <span style="position:absolute;top:8px;left:8px;background:{{ p.badgeBg }};color:#fff;font-size:9px;font-weight:800;padding:4px 8px;border-radius:3px;letter-spacing:0.03em;animation:uwsBadgePulse 1.6s ease-in-out 2;">{{ p.badge }}</span>
+<span onClick="{{ p.toggleWish }}" style="position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,0.85);display:flex;align-items:center;justify-content:center;transition:transform .2s ease;" style-active="transform:scale(0.85);" style-hover="transform:scale(1.1);">
+                  <svg width="13" height="12" viewBox="0 0 13 12" fill="{{ p.heartFill }}"><path d="M6.5 11S1 7.4 1 4.1C1 2.4 2.3 1 4 1c1 0 1.9.5 2.5 1.4C7.1 1.5 8 1 9 1c1.7 0 3 1.4 3 3.1C12 7.4 6.5 11 6.5 11z" stroke="{{ p.heartStroke }}" stroke-width="1"></path></svg>
+                </span>
+                <sc-if value="{{ p.hasGallery }}" hint-placeholder-val="{{ false }}">
+                  <span onClick="{{ p.prevImg }}" style="position:absolute;top:50%;left:6px;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+                    <svg width="7" height="11" viewBox="0 0 7 11" fill="none"><path d="M6 1L1.5 5.5L6 10" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  </span>
+                  <span onClick="{{ p.nextImg }}" style="position:absolute;top:50%;right:6px;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+                    <svg width="7" height="11" viewBox="0 0 7 11" fill="none"><path d="M1 1L5.5 5.5L1 10" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  </span>
+                  <div style="position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:4px;">
+                    <sc-for list="{{ p.dots }}" as="dot" hint-placeholder-count="3">
+                      <span onClick="{{ dot.onClick }}" style="{{ dot.style }}"></span>
+                    </sc-for>
+                  </div>
+                </sc-if>
+              </div>
+              <div style="padding:10px 10px 12px;">
+                <p style="margin:0 0 2px;font-size:10px;color:#9aa0a8;text-transform:uppercase;letter-spacing:0.03em;">{{ p.category }}</p>
+                <p style="margin:0 0 4px;font-size:12.5px;font-weight:700;color:#5C1220;line-height:1.25;">{{ p.name }}</p>
+                <p style="margin:0 0 8px;font-size:13px;font-weight:800;color:#8C2F3D;">{{ p.priceFmt }}</p>
+                <div style="display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap;">
+                  <sc-for list="{{ p.sizeChips }}" as="sz" hint-placeholder-count="5">
+                    <button onClick="{{ sz.onClick }}" style="{{ sz.style }}">{{ sz.label }}</button>
+                  </sc-for>
+                </div>
+                <sc-if value="{{ p.hasColors }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;gap:6px;margin-bottom:8px;">
+                    <sc-for list="{{ p.colorSwatches }}" as="col" hint-placeholder-count="3">
+                      <span onClick="{{ col.onClick }}" style="{{ col.style }}" title="{{ col.name }}"></span>
+                    </sc-for>
+                  </div>
+                </sc-if>
+<button onClick="{{ p.onAdd }}" style="width:100%;background:#5C1220;color:#fff;border:none;border-radius:3px;padding:8px 0;font-size:11px;font-weight:700;letter-spacing:0.02em;cursor:pointer;transition:transform .15s ease,background .2s ease;" style-hover="background:#8C2F3D;" style-active="transform:scale(0.96);">+ AÑADIR</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="background:#5C1220;padding:36px 20px 24px;position:relative;overflow:hidden;">
+        <svg width="200" height="150" viewBox="0 0 200 150" fill="none" style="position:absolute;top:-15px;right:-30px;opacity:0.15;"><path d="M10 80C40 60 55 40 60 15M60 15C65 40 85 55 115 60M60 15C50 35 30 45 5 45M60 15C75 30 78 55 70 90M60 15C48 30 45 55 55 85" stroke="#fff" stroke-width="1.2" stroke-linecap="round"></path></svg>
+        <p style="font-family:'Archivo Black',sans-serif;color:#fff;font-size:16px;margin:0 0 4px;position:relative;">UNITE AL <span style="color:#C9A15A;">CLUB URBAN</span></p>
+        <p style="color:rgba(255,255,255,0.5);font-size:12px;margin:0 0 14px;">Dejá tu WhatsApp y te sumamos al grupo con descuentos exclusivos.</p>
+        <div style="display:flex;gap:8px;margin-bottom:28px;">
+          <input type="tel" value="{{ clubPhone }}" onChange="{{ onClubPhoneChange }}" placeholder="Tu número de WhatsApp" style="flex:1;min-width:0;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:4px;padding:11px 12px;color:#fff;font-size:12px;box-sizing:border-box;">
+          <button onClick="{{ joinClub }}" style="background:linear-gradient(90deg,#C9A15A,#8C2F3D);color:#fff;border:none;border-radius:4px;padding:0 16px;font-size:11px;font-weight:800;cursor:pointer;transition:transform .15s ease,filter .15s ease;" style-hover="filter:brightness(1.08);" style-active="transform:scale(0.95);">UNIRME</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;">
+          <div>
+            <p style="color:#fff;font-size:11.5px;font-weight:700;margin:0 0 10px;">AYUDA</p>
+            <p style="margin:0 0 8px;"><span onClick="{{ infoSizeGuide }}" style="color:rgba(255,255,255,0.6);font-size:11.5px;cursor:pointer;">Guía de talles</span></p>
+            <p style="margin:0 0 8px;"><span onClick="{{ infoShipping }}" style="color:rgba(255,255,255,0.6);font-size:11.5px;cursor:pointer;">Envíos</span></p>
+            <p style="margin:0;"><span onClick="{{ infoReturns }}" style="color:rgba(255,255,255,0.6);font-size:11.5px;cursor:pointer;">Cambios y devoluciones</span></p>
+          </div>
+          <div>
+            <p style="color:#fff;font-size:11.5px;font-weight:700;margin:0 0 10px;">MARCA</p>
+            <p style="margin:0 0 8px;"><span onClick="{{ infoAbout }}" style="color:rgba(255,255,255,0.6);font-size:11.5px;cursor:pointer;">Sobre nosotros</span></p>
+            <p style="margin:0 0 8px;"><span onClick="{{ infoSustain }}" style="color:rgba(255,255,255,0.6);font-size:11.5px;cursor:pointer;">Sustentabilidad</span></p>
+            <p style="margin:0;"><span onClick="{{ infoContact }}" style="color:rgba(255,255,255,0.6);font-size:11.5px;cursor:pointer;">Contacto</span></p>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-bottom:20px;">
+          <a href="https://www.instagram.com/urbanwearstore.py?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;">IG</a>
+          <a href="https://wa.link/tao126" target="_blank" style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;">WA</a>
+        </div>
+        <p style="color:rgba(255,255,255,0.35);font-size:10.5px;margin:0;">@urbanwearstore.py · © 2026 Urban Wear Store</p>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isProductGrid }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:20px 16px 8px;animation:uwsFadeIn .4s ease both;">
+        <sc-if value="{{ isSearch }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:8px;background:#F3F4F6;border-radius:6px;padding:10px 12px;margin-bottom:14px;">
+            <svg width="16" height="16" viewBox="0 0 19 19" fill="none"><circle cx="8.2" cy="8.2" r="6.2" stroke="#6b7280" stroke-width="1.6"></circle><path d="M13 13l4.5 4.5" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round"></path></svg>
+            <input type="text" value="{{ searchQuery }}" onChange="{{ onSearchChange }}" placeholder="Buscar por nombre..." autofocus="true" style="flex:1;border:none;background:transparent;font-size:13px;outline:none;">
+          </div>
+        </sc-if>
+        <h3 style="font-family:'Archivo Black',sans-serif;font-size:19px;margin:0 0 4px;color:#5C1220;">{{ catalogTitle }}</h3>
+        <p style="font-size:12px;color:#6b7280;margin:0 0 16px;">{{ catalogCount }} productos</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:24px;">
+            <sc-for list="{{ catalogProducts }}" as="p" hint-placeholder-count="4">
+  <div style="position:relative;background:#F3F4F6;border-radius:2px;overflow:hidden;animation:uwsCardIn .45s ease both;animation-delay:calc({{ $index }} * 70ms);">
+  <div onClick="{{ p.onOpen }}" style="{{ p.imageStyle }}" style-hover="transform:scale(1.03);box-shadow:0 6px 18px rgba(0,0,0,0.12);">
+                  <sc-if value="{{ p.showLabel }}" hint-placeholder-val="{{ true }}">
+                    <span style="font-family:ui-monospace,monospace;font-size:8.5px;color:#9aa0a8;text-align:center;padding:0 10px;">{{ p.imgLabel }}</span>
+                  </sc-if>
+                  <span style="position:absolute;top:8px;left:8px;background:{{ p.badgeBg }};color:#fff;font-size:9px;font-weight:800;padding:4px 8px;border-radius:3px;letter-spacing:0.03em;animation:uwsBadgePulse 1.6s ease-in-out 2;">{{ p.badge }}</span>
+  <span onClick="{{ p.toggleWish }}" style="position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,0.85);display:flex;align-items:center;justify-content:center;transition:transform .2s ease;" style-active="transform:scale(0.85);" style-hover="transform:scale(1.1);">
+                    <svg width="13" height="12" viewBox="0 0 13 12" fill="{{ p.heartFill }}"><path d="M6.5 11S1 7.4 1 4.1C1 2.4 2.3 1 4 1c1 0 1.9.5 2.5 1.4C7.1 1.5 8 1 9 1c1.7 0 3 1.4 3 3.1C12 7.4 6.5 11 6.5 11z" stroke="{{ p.heartStroke }}" stroke-width="1"></path></svg>
+                  </span>
+                  <sc-if value="{{ p.hasGallery }}" hint-placeholder-val="{{ false }}">
+                    <span onClick="{{ p.prevImg }}" style="position:absolute;top:50%;left:6px;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+                      <svg width="7" height="11" viewBox="0 0 7 11" fill="none"><path d="M6 1L1.5 5.5L6 10" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    </span>
+                    <span onClick="{{ p.nextImg }}" style="position:absolute;top:50%;right:6px;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+                      <svg width="7" height="11" viewBox="0 0 7 11" fill="none"><path d="M1 1L5.5 5.5L1 10" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    </span>
+                    <div style="position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:4px;">
+                      <sc-for list="{{ p.dots }}" as="dot" hint-placeholder-count="3">
+                        <span onClick="{{ dot.onClick }}" style="{{ dot.style }}"></span>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+                <div style="padding:10px 10px 12px;">
+                  <p style="margin:0 0 2px;font-size:10px;color:#9aa0a8;text-transform:uppercase;letter-spacing:0.03em;">{{ p.category }}</p>
+                  <p style="margin:0 0 4px;font-size:12.5px;font-weight:700;color:#5C1220;line-height:1.25;">{{ p.name }}</p>
+                  <p style="margin:0 0 8px;font-size:13px;font-weight:800;color:#8C2F3D;">{{ p.priceFmt }}</p>
+                  <div style="display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap;">
+                    <sc-for list="{{ p.sizeChips }}" as="sz" hint-placeholder-count="5">
+                      <button onClick="{{ sz.onClick }}" style="{{ sz.style }}">{{ sz.label }}</button>
+                    </sc-for>
+                  </div>
+  <button onClick="{{ p.onAdd }}" style="width:100%;background:#5C1220;color:#fff;border:none;border-radius:3px;padding:8px 0;font-size:11px;font-weight:700;letter-spacing:0.02em;cursor:pointer;transition:transform .15s ease,background .2s ease;" style-hover="background:#8C2F3D;" style-active="transform:scale(0.96);">+ AÑADIR</button>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        <sc-if value="{{ catalogEmpty }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:40px 10px;text-align:center;">
+            <p style="font-size:13px;color:#6b7280;">{{ emptyMessage }}</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{ catalogHasItems }}" hint-placeholder-val="{{ true }}">
+          
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isPdp }}" hint-placeholder-val="{{ false }}">
+      <div style="padding-bottom:24px;animation:uwsFadeIn .4s ease both;">
+        <div style="{{ pdp.imageStyle }}">
+          <sc-if value="{{ pdp.showLabel }}" hint-placeholder-val="{{ true }}">
+            <span style="font-family:ui-monospace,monospace;font-size:10px;color:#9aa0a8;text-align:center;padding:0 20px;">{{ pdp.imgLabel }}</span>
+          </sc-if>
+          <span style="position:absolute;top:12px;left:12px;background:{{ pdp.badgeBg }};color:#fff;font-size:10px;font-weight:800;padding:5px 10px;border-radius:3px;">{{ pdp.badge }}</span>
+          <sc-if value="{{ pdp.hasGallery }}" hint-placeholder-val="{{ false }}">
+            <span onClick="{{ pdp.prevImg }}" style="position:absolute;top:50%;left:10px;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+              <svg width="9" height="14" viewBox="0 0 9 14" fill="none"><path d="M8 1L2 7L8 13" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </span>
+            <span onClick="{{ pdp.nextImg }}" style="position:absolute;top:50%;right:10px;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+              <svg width="9" height="14" viewBox="0 0 9 14" fill="none"><path d="M1 1L7 7L1 13" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </span>
+          </sc-if>
+        </div>
+        <div style="display:flex;gap:8px;padding:10px 16px;overflow-x:auto;">
+          <sc-for list="{{ pdp.thumbs }}" as="th" hint-placeholder-count="3">
+            <div onClick="{{ th.onClick }}" style="{{ th.style }}"></div>
+          </sc-for>
+        </div>
+        <div style="padding:12px 16px 0;">
+          <p style="margin:0 0 4px;font-size:10.5px;color:#9aa0a8;text-transform:uppercase;letter-spacing:0.03em;">{{ pdp.category }}</p>
+          <h2 style="margin:0 0 8px;font-family:'Archivo Black',sans-serif;font-size:20px;color:#5C1220;line-height:1.2;">{{ pdp.name }}</h2>
+          <p style="margin:0 0 18px;font-size:19px;font-weight:800;color:#8C2F3D;">{{ pdp.priceFmt }}</p>
+
+          <p style="margin:0 0 8px;font-size:12px;font-weight:700;color:#5C1220;text-transform:uppercase;letter-spacing:0.03em;">Elegí tu talle</p>
+          <div style="display:flex;gap:8px;margin-bottom:20px;">
+            <sc-for list="{{ pdp.sizeChips }}" as="sz" hint-placeholder-count="5">
+              <button onClick="{{ sz.onClick }}" style="{{ sz.style }}">{{ sz.label }}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ pdp.hasColors }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0 0 8px;font-size:12px;font-weight:700;color:#5C1220;text-transform:uppercase;letter-spacing:0.03em;">Color</p>
+            <div style="display:flex;gap:10px;margin-bottom:20px;">
+              <sc-for list="{{ pdp.colorSwatches }}" as="col" hint-placeholder-count="3">
+                <span onClick="{{ col.onClick }}" style="{{ col.style }}" title="{{ col.name }}"></span>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <p style="margin:0 0 8px;font-size:12px;font-weight:700;color:#5C1220;text-transform:uppercase;letter-spacing:0.03em;">Cantidad</p>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
+            <button onClick="{{ decQty }}" style="width:34px;height:34px;border-radius:50%;border:1px solid #d1d5db;background:#fff;font-size:16px;cursor:pointer;transition:transform .15s ease;" style-active="transform:scale(0.88);">−</button>
+            <span style="font-size:15px;font-weight:700;min-width:16px;text-align:center;">{{ pdpQty }}</span>
+            <button onClick="{{ incQty }}" style="width:34px;height:34px;border-radius:50%;border:1px solid #d1d5db;background:#fff;font-size:16px;cursor:pointer;transition:transform .15s ease;" style-active="transform:scale(0.88);">+</button>
+          </div>
+
+          <button onClick="{{ addPdpToCart }}" style="width:100%;background:linear-gradient(90deg,#C9A15A,#8C2F3D);color:#fff;border:none;border-radius:4px;padding:15px 0;font-size:13.5px;font-weight:800;letter-spacing:0.03em;text-transform:uppercase;cursor:pointer;margin-bottom:20px;transition:transform .15s ease,filter .15s ease;" style-hover="filter:brightness(1.08);" style-active="transform:scale(0.97);">Añadir al carrito</button>
+
+          <div style="border-top:1px solid #eee;padding-top:16px;margin-bottom:24px;">
+            <p style="margin:0 0 8px;font-size:12px;font-weight:700;color:#5C1220;text-transform:uppercase;">Detalles</p>
+            <sc-for list="{{ pdp.descList }}" as="d" hint-placeholder-count="3">
+              <p style="margin:0 0 5px;font-size:12.5px;color:#4b5563;line-height:1.4;">• {{ d.text }}</p>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="padding:0 16px;">
+          <h3 style="font-family:'Archivo Black',sans-serif;font-size:15px;margin:0 0 12px;color:#5C1220;">TAMBIÉN TE PUEDE GUSTAR</h3>
+          <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;">
+            <sc-for list="{{ pdp.related }}" as="r" hint-placeholder-count="3">
+<div onClick="{{ r.onOpen }}" style="flex:0 0 110px;cursor:pointer;animation:uwsCardIn .45s ease both;animation-delay:calc({{ $index }} * 70ms);transition:transform .25s ease;" style-hover="transform:translateY(-4px);">
+                <div style="{{ r.thumbStyle }}" style-hover="box-shadow:0 8px 20px rgba(0,0,0,0.15);">
+                  <sc-if value="{{ r.showLabel }}" hint-placeholder-val="{{ true }}">
+                    <span style="font-family:ui-monospace,monospace;font-size:7px;color:#9aa0a8;text-align:center;padding:0 6px;">{{ r.imgLabel }}</span>
+                  </sc-if>
+                </div>
+                <p style="margin:0 0 2px;font-size:10.5px;font-weight:600;color:#5C1220;line-height:1.2;">{{ r.name }}</p>
+                <p style="margin:0;font-size:11px;font-weight:800;color:#8C2F3D;">{{ r.priceFmt }}</p>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+  </div>
+
+  <div style="position:absolute;inset:0;z-index:200;pointer-events:{{ menuPE }};">
+      <div onClick="{{ closeMenu }}" style="position:absolute;inset:0;background:rgba(0,0,0,0.5);transition:opacity .3s ease;opacity:{{ menuBackdropOpacity }};"></div>
+      <div style="position:absolute;top:0;left:0;bottom:0;width:78%;max-width:290px;background:#fff;padding:54px 0 20px;display:flex;flex-direction:column;box-shadow:8px 0 30px rgba(0,0,0,0.2);transition:transform .35s cubic-bezier(.4,0,.2,1);transform:{{ menuTransform }};">
+        <div style="padding:0 22px 20px;border-bottom:1px solid #eee;margin-bottom:8px;">
+          <p style="font-family:'Archivo Black',sans-serif;font-size:15px;margin:0;color:#5C1220;">MENÚ</p>
+        </div>
+        <sc-for list="{{ menuLinks }}" as="m" hint-placeholder-count="5">
+          <div onClick="{{ m.onClick }}" style="padding:15px 22px;font-size:14.5px;font-weight:600;color:#5C1220;cursor:pointer;border-bottom:1px solid #f3f4f6;">{{ m.label }}</div>
+        </sc-for>
+        <button onClick="{{ closeMenu }}" style="margin:20px 22px 0;padding:10px;border:1px solid #d1d5db;background:none;border-radius:4px;font-size:12px;cursor:pointer;transition:transform .15s ease;" style-active="transform:scale(0.95);">Cerrar</button>
+      </div>
+  </div>
+
+  <div style="position:absolute;inset:0;z-index:200;pointer-events:{{ cartPE }};">
+      <div onClick="{{ closeCart }}" style="position:absolute;inset:0;background:rgba(0,0,0,0.5);transition:opacity .3s ease;opacity:{{ cartBackdropOpacity }};"><div style="font-size: 16px; line-height: 1; font-family: -apple-system, system-ui, sans-serif; position: absolute; left: 8px; top: 272px">Your text here</div></div>
+      <div style="position:absolute;top:0;right:0;bottom:0;width:85%;max-width:320px;background:#fff;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,0.2);transition:transform .35s cubic-bezier(.4,0,.2,1);transform:{{ cartTransform }};">
+        <div style="padding:54px 18px 16px;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;">
+          <p style="font-family:'Archivo Black',sans-serif;font-size:15px;margin:0;color:#5C1220;">TU CARRITO ({{ cartCount }})</p>
+          <button onClick="{{ closeCart }}" style="background:none;border:none;font-size:20px;cursor:pointer;color:#5C1220;">×</button>
+        </div>
+        <sc-if value="{{ cartIsEmpty }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;">
+            <p style="font-size:13px;color:#6b7280;text-align:center;">Tu carrito está vacío.</p>
+            <button onClick="{{ closeCart }}" style="background:#5C1220;color:#fff;border:none;border-radius:4px;padding:10px 20px;font-size:12px;font-weight:700;cursor:pointer;">Seguir viendo</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ cartHasItems }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;overflow-y:auto;padding:8px 18px;">
+            <sc-for list="{{ cartLines }}" as="c" hint-placeholder-count="2">
+              <div style="display:flex;gap:10px;padding:14px 0;border-bottom:1px solid #f3f4f6;">
+                <div style="width:56px;height:64px;flex-shrink:0;background:repeating-linear-gradient(135deg,#e5e7eb 0 6px,#eceef1 6px 12px);"></div>
+                <div style="flex:1;min-width:0;">
+                  <p style="margin:0 0 3px;font-size:12px;font-weight:700;color:#5C1220;line-height:1.2;">{{ c.name }}</p>
+                  <p style="margin:0 0 6px;font-size:11px;color:#6b7280;">Talle {{ c.size }}</p>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <button onClick="{{ c.dec }}" style="width:22px;height:22px;border-radius:50%;border:1px solid #d1d5db;background:#fff;font-size:12px;cursor:pointer;transition:transform .15s ease;" style-active="transform:scale(0.85);">−</button>
+                    <span style="font-size:12px;font-weight:700;min-width:12px;text-align:center;">{{ c.qty }}</span>
+                    <button onClick="{{ c.inc }}" style="width:22px;height:22px;border-radius:50%;border:1px solid #d1d5db;background:#fff;font-size:12px;cursor:pointer;transition:transform .15s ease;" style-active="transform:scale(0.85);">+</button>
+                    <button onClick="{{ c.remove }}" style="margin-left:auto;background:none;border:none;font-size:11px;color:#9aa0a8;cursor:pointer;text-decoration:underline;">Quitar</button>
+                  </div>
+                </div>
+                <p style="margin:0;font-size:12px;font-weight:800;color:#8C2F3D;white-space:nowrap;">{{ c.lineTotalFmt }}</p>
+              </div>
+            </sc-for>
+          </div>
+          <div style="padding:16px 18px 22px;border-top:1px solid #eee;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+              <span style="font-size:13px;color:#6b7280;">Subtotal</span>
+              <span style="font-size:14px;font-weight:800;color:#5C1220;">{{ cartSubtotalFmt }}</span>
+            </div>
+            <p style="margin:0 0 12px;font-size:10.5px;color:#9aa0a8;">Los envíos se calculan al finalizar por WhatsApp.</p>
+            <p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#5C1220;">Nombre y apellido</p>
+            <input type="text" value="{{ checkoutName }}" onChange="{{ onNameChange }}" placeholder="Ej: Ana Gómez" style="width:100%;box-sizing:border-box;background:#F3F4F6;border:1px solid #e5e7eb;border-radius:4px;padding:10px 12px;font-size:12.5px;margin-bottom:10px;">
+            <p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#5C1220;">Número de teléfono</p>
+            <input type="tel" value="{{ checkoutPhone }}" onChange="{{ onPhoneChange }}" placeholder="Ej: 0981 234 567" style="width:100%;box-sizing:border-box;background:#F3F4F6;border:1px solid #e5e7eb;border-radius:4px;padding:10px 12px;font-size:12.5px;margin-bottom:10px;">
+            <p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#5C1220;">Forma de pago</p>
+            <div style="display:flex;gap:8px;margin-bottom:16px;">
+              <button onClick="{{ setPaymentEfectivo }}" style="{{ paymentEfectivoStyle }}">Efectivo</button>
+              <button onClick="{{ setPaymentTransferencia }}" style="{{ paymentTransferenciaStyle }}">Transferencia</button>
+            </div>
+            <button onClick="{{ submitOrder }}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:linear-gradient(90deg,#C9A15A,#8C2F3D);color:#fff;border:none;border-radius:4px;padding:14px 0;font-size:13px;font-weight:800;letter-spacing:0.02em;text-transform:uppercase;box-sizing:border-box;cursor:pointer;transition:transform .15s ease,filter .15s ease;" style-hover="filter:brightness(1.08);" style-active="transform:scale(0.97);">Enviar pedido</button>
+          </div>
+        </sc-if>
+      </div>
+  </div>
+
+  <div style="position:absolute;bottom:30px;left:50%;z-index:300;pointer-events:none;transition:opacity .25s ease,transform .25s ease;opacity:{{ toastOpacity }};transform:translateX(-50%) translateY({{ toastTranslateY }});background:#5C1220;color:#fff;padding:10px 18px;border-radius:999px;font-size:12px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,0.3);white-space:nowrap;">{{ toastMsg }}</div>
+
+  <sc-if value="{{ infoOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:24px;">
+      <div onClick="{{ closeInfo }}" style="position:absolute;inset:0;background:rgba(0,0,0,0.55);"></div>
+      <div style="position:relative;background:#fff;border-radius:8px;padding:24px 20px;max-width:320px;width:100%;">
+        <h3 style="font-family:'Archivo Black',sans-serif;font-size:15px;margin:0 0 10px;color:#5C1220;">{{ infoTitle }}</h3>
+        <p style="margin:0 0 18px;font-size:13px;color:#4b5563;line-height:1.5;white-space:pre-line;">{{ infoBody }}</p>
+        <button onClick="{{ closeInfo }}" style="width:100%;background:#5C1220;color:#fff;border:none;border-radius:4px;padding:10px 0;font-size:12px;font-weight:700;cursor:pointer;">Cerrar</button>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+
+</x-import>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;whatsappNumber&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;595974301727&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Checkout&quot;}, &quot;autoOpenCart&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Checkout&quot;}}">
+class Component extends DCLogic {
+  state = {
+    view: 'home',
+    prevView: 'home',
+    selectedId: null,
+    cart: [],
+    cartOpen: false,
+    menuOpen: false,
+    catalogFilter: 'Todos',
+    quickSize: {},
+    pdpSize: null,
+    pdpQty: 1,
+    wishlist: {},
+    toastMsg: null,
+    checkoutName: '',
+    checkoutPhone: '',
+    checkoutPayment: 'Efectivo',
+    quickColor: {},
+    pdpColor: null,
+    clubPhone: '',
+    imageIndex: {},
+    searchQuery: '',
+    infoOpen: false,
+    infoTitle: '',
+    infoBody: '',
+  };
+
+  products = [
+    { id: 'p2', name: 'Cargo Jeans Urban', badge: 'NEW', badgeBg: '#C9A15A', category: 'Jeans & Denim', price: 160000,
+      imgLabel: 'foto: cargo jeans urban, estudio',
+      desc: ['Fit cargo cintura alta', 'Bolsillos funcionales'],
+      images: ['uploads/WhatsApp Image 2026-07-28 at 22.05.07 (2).jpeg', 'uploads/WhatsApp Image 2026-07-28 at 22.05.07 (3).jpeg', 'uploads/WhatsApp Image 2026-07-28 at 22.05.08 (1).jpeg'],
+      colors: [{ name: 'Azul Marino', hex: '#1e3a5f' }, { name: 'Azul Claro', hex: '#7fa8d9' }, { name: 'Negro', hex: '#0A0A0C' }] },
+    { id: 'p4', name: 'Baggy Jeans', badge: 'NEW', badgeBg: '#C9A15A', category: 'Jeans & Denim', price: 140000,
+      imgLabel: 'foto: baggy jeans cintura alta',
+      desc: ['Baggy jeans cintura alta', 'Denim resistente'],
+      images: ['uploads/WhatsApp Image 2026-07-29 at 05.33.30.jpeg', 'uploads/WhatsApp Image 2026-07-28 at 21.47.34 (1).jpeg', 'uploads/WhatsApp Image 2026-07-28 at 21.47.34.jpeg'],
+      colors: [{ name: 'Azul Oscuro', hex: '#2b3f5c' }, { name: 'Azul Claro', hex: '#8fb1d9' }, { name: 'Negro', hex: '#0A0A0C' }] },
+    { id: 'p21', name: 'Top Asimétrico', badge: 'NEW', badgeBg: '#C9A15A', category: 'Tops & Corsets', price: 60000,
+      imgLabel: 'foto: top asimétrico, vino/terracota/negro',
+      desc: ['Top asimétrico musculosa', '¡Promo! 2 unidades por ₲100.000', 'Tela suave con textura de plisado'],
+      images: ['uploads/WhatsApp Image 2026-07-29 at 05.19.57.jpeg'],
+      colors: [{ name: 'Vino', hex: '#6d1a2f' }, { name: 'Terracota', hex: '#b0562f' }, { name: 'Negro', hex: '#0A0A0C' }],
+      sizesOverride: ['P/M', 'M/G'],
+      promoPairPrice: 100000 },
+    { id: 'p23', name: 'Crop Escote Cuadrado', badge: 'NEW', badgeBg: '#C9A15A', category: 'Tops & Corsets', price: 60000,
+      imgLabel: 'foto: crop escote cuadrado, blanco/negro/beige',
+      desc: ['Crop escote cuadrado', '¡Promo! 2 unidades por ₲100.000', 'Tela suave elastizada'],
+      images: ['uploads/WhatsApp Image 2026-07-29 at 05.52.46.jpeg'],
+      colors: [{ name: 'Blanco', hex: '#f2f2f2' }, { name: 'Negro', hex: '#0A0A0C' }, { name: 'Beige', hex: '#d8c3a5' }],
+      sizesOverride: ['P/M', 'M/G'],
+      promoPairPrice: 100000 },
+    { id: 'p22', name: 'Crop Básica', badge: 'NEW', badgeBg: '#C9A15A', category: 'Tops & Corsets', price: 60000,
+      imgLabel: 'foto: crop básica, negro/rosa/camel',
+      desc: ['Crop básica de algodón', '¡Promo! 2 unidades por ₲100.000', 'Corte recto entallado'],
+      images: ['uploads/WhatsApp Image 2026-07-29 at 05.52.45.jpeg'],
+      colors: [{ name: 'Negro', hex: '#0A0A0C' }, { name: 'Rosa', hex: '#e8c4b8' }, { name: 'Camel', hex: '#a97c50' }],
+      sizesOverride: ['P/M', 'M/G'],
+      promoPairPrice: 100000 },
+    { id: 'p7', name: 'Oxford Jeans', badge: 'HOT DROP', badgeBg: '#8C2F3D', category: 'Jeans & Denim', price: 150000,
+      imgLabel: 'foto: oxford jeans, cintura súper alta',
+      desc: ['Oxford jeans cintura súper alta', 'Fit recto cómodo', 'Denim de calidad'],
+      images: [
+        'uploads/WhatsApp Image 2026-07-29 at 05.36.40.jpeg',
+        'uploads/WhatsApp Image 2026-07-29 at 05.36.41.jpeg',
+        'uploads/WhatsApp Image 2026-07-28 at 10.39.10 (3).jpeg',
+        'uploads/WhatsApp Image 2026-07-28 at 10.39.10 (1).jpeg',
+        'uploads/WhatsApp Image 2026-07-28 at 10.39.10.jpeg',
+        'uploads/WhatsApp Image 2026-07-28 at 10.39.10 (2)-9025ae7c.jpeg',
+        'uploads/WhatsApp Image 2026-07-28 at 10.39.09.jpeg',
+      ],
+      colors: [{ name: 'Azul Claro', hex: '#7fa8d9' }, { name: 'Azul Oscuro', hex: '#2b3f5c' }, { name: 'Azul Súper Oscuro Marino', hex: '#141d2e' }, { name: 'Negro', hex: '#0A0A0C' }, { name: 'Marrón', hex: '#5a4130' }, { name: 'Gris Oscuro', hex: '#4a4a4a' }, { name: 'Gris Claro', hex: '#9a9a9a' }] },
+    { id: 'p9', name: 'Cargo Pants', badge: 'HOT DROP', badgeBg: '#8C2F3D', category: 'Pantalones', price: 120000,
+      imgLabel: 'foto: cargo pants, cintura alta',
+      desc: ['Cargo Pants cintura alta', 'Disponible en varios talles', 'Bolsillos funcionales'],
+      images: ['uploads/WhatsApp Image 2026-07-29 at 05.48.13 (1).jpeg', 'uploads/WhatsApp Image 2026-07-29 at 05.48.13.jpeg'],
+      colors: [{ name: 'Caqui', hex: '#8a7a5c' }, { name: 'Negro', hex: '#0A0A0C' }] },
+    { id: 'p16', name: 'Jeans Wide Leg', badge: '#1 TOP', badgeBg: '#5C1220', category: 'Jeans & Denim', price: 150000,
+      imgLabel: 'foto: jeans wide leg, estudio',
+      desc: ['Wide leg súper elastizado', 'Fit wide-leg tiro alto', 'Bolsillos laterales'],
+      images: ['uploads/WhatsApp Image 2026-07-29 at 05.58.48.jpeg', 'uploads/WhatsApp Image 2026-07-29 at 05.58.56.jpeg', 'uploads/WhatsApp Image 2026-07-29 at 05.58.56 (1).jpeg'],
+      colors: [{ name: 'Terracota', hex: '#b0562f' }, { name: 'Negro', hex: '#0A0A0C' }, { name: 'Azul Oscuro', hex: '#2b3f5c' }, { name: 'Azul Claro', hex: '#7fa8d9' }] },
+  ];
+
+  sizes = ['XS', 'S', 'M', 'L', 'XL'];
+  denimSizes = ['36', '38', '40', '42', '44', '46'];
+  categories = ['Todos', 'Novedades', 'Jeans & Denim', 'Tops & Corsets', 'Pantalones', 'Conjuntos', 'Sale'];
+
+  fmt(n) { return 'Gs. ' + n.toLocaleString('de-DE'); }
+
+  lineTotal(product, qty) {
+    if (product.promoPairPrice) {
+      const pairs = Math.floor(qty / 2);
+      const rest = qty % 2;
+      return pairs * product.promoPairPrice + rest * product.price;
+    }
+    return product.price * qty;
+  }
+
+  showToast(msg) {
+    this.setState({ toastMsg: msg });
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => this.setState({ toastMsg: null }), 1800);
+  }
+
+  goHome = () => this.setState({ view: 'home', menuOpen: false });
+  goCatalog = (cat) => this.setState({ view: 'catalog', catalogFilter: cat || 'Todos', menuOpen: false });
+  goSearch = () => this.setState(s => ({ view: 'search', prevView: s.view === 'search' || s.view === 'favorites' ? s.prevView : s.view, searchQuery: '' }));
+  goFavorites = () => this.setState(s => ({ view: 'favorites', prevView: s.view === 'search' || s.view === 'favorites' ? s.prevView : s.view }));
+  onSearchChange = (e) => this.setState({ searchQuery: e.target.value });
+  showInfo = (title, body) => this.setState({ infoOpen: true, infoTitle: title, infoBody: body });
+  closeInfo = () => this.setState({ infoOpen: false });
+  goPDP = (id) => this.setState(s => ({ view: 'pdp', prevView: s.view === 'pdp' ? s.prevView : s.view, selectedId: id, pdpSize: null, pdpQty: 1, menuOpen: false }));
+  goBack = () => this.setState(s => ({ view: s.prevView }));
+  toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+  closeMenu = () => this.setState({ menuOpen: false });
+  toggleCart = () => this.setState(s => ({ cartOpen: !s.cartOpen }));
+  closeCart = () => this.setState({ cartOpen: false });
+  incQty = () => this.setState(s => ({ pdpQty: Math.min(9, s.pdpQty + 1) }));
+  decQty = () => this.setState(s => ({ pdpQty: Math.max(1, s.pdpQty - 1) }));
+  onNameChange = (e) => this.setState({ checkoutName: e.target.value });
+  onPhoneChange = (e) => this.setState({ checkoutPhone: e.target.value });
+  onClubPhoneChange = (e) => this.setState({ clubPhone: e.target.value });
+  joinClub = () => {
+    if (!this.state.clubPhone.trim()) { this.showToast('Ingresá tu WhatsApp'); return; }
+    this.showToast('¡Listo! Te sumamos al grupo de WhatsApp');
+    this.setState({ clubPhone: '' });
+  };
+  setPaymentEfectivo = () => this.setState({ checkoutPayment: 'Efectivo' });
+  setPaymentTransferencia = () => this.setState({ checkoutPayment: 'Transferencia' });
+
+  submitOrder = () => {
+    const s = this.state;
+    if (!s.checkoutName.trim() || !s.checkoutPhone.trim()) {
+      this.showToast('Completá tu nombre y teléfono');
+      return;
+    }
+    const cartSubtotal = s.cart.reduce((a, c) => { const p = this.products.find(x => x.id === c.productId); return a + (p ? this.lineTotal(p, c.qty) : 0); }, 0);
+    let waText = `Hola! Quiero confirmar mi pedido de Urban Wear Store:\n`;
+    waText += `Nombre y apellido: ${s.checkoutName}\n`;
+    waText += `Teléfono: ${s.checkoutPhone}\n`;
+    waText += `Forma de pago: ${s.checkoutPayment}\n\n`;
+    s.cart.forEach(c => {
+      const p = this.products.find(x => x.id === c.productId);
+      waText += `- ${p.name} (Talle ${c.size}) x${c.qty} - ${this.fmt(this.lineTotal(p, c.qty))}\n`;
+    });
+    waText += `\nTotal: ${this.fmt(cartSubtotal)}\n¡Gracias!`;
+    window.open(`https://wa.link/a2rjxu?text=${encodeURIComponent(waText)}`, '_blank');
+  };
+
+  setQuickSize(productId, size) { this.setState(s => ({ quickSize: { ...s.quickSize, [productId]: size } })); }
+  setQuickColor(productId, color) { this.setState(s => ({ quickColor: { ...s.quickColor, [productId]: color } })); }
+
+  cycleImage(productId, count, dir, e) {
+    if (e) e.stopPropagation();
+    this.setState(s => {
+      const cur = s.imageIndex[productId] || 0;
+      const next = (cur + dir + count) % count;
+      return { imageIndex: { ...s.imageIndex, [productId]: next } };
+    });
+  }
+  setImage(productId, idx, e) {
+    if (e) e.stopPropagation();
+    this.setState(s => ({ imageIndex: { ...s.imageIndex, [productId]: idx } }));
+  }
+  toggleWish(productId) { this.setState(s => ({ wishlist: { ...s.wishlist, [productId]: !s.wishlist[productId] } })); }
+
+  addToCart(productId, size, qty) {
+    this.setState(s => {
+      const cart = [...s.cart];
+      const idx = cart.findIndex(c => c.productId === productId && c.size === size);
+      if (idx >= 0) cart[idx] = { ...cart[idx], qty: cart[idx].qty + qty };
+      else cart.push({ productId, size, qty });
+      return { cart };
+    });
+    this.showToast('Agregado al carrito');
+  }
+
+  quickAdd(productId) {
+    const size = this.state.quickSize[productId];
+    if (!size) { this.showToast('Elegí un talle primero'); return; }
+    this.addToCart(productId, size, 1);
+  }
+
+  addPdpToCart = () => {
+    if (!this.state.pdpSize) { this.showToast('Elegí un talle primero'); return; }
+    this.addToCart(this.state.selectedId, this.state.pdpSize, this.state.pdpQty);
+    if (this.props.autoOpenCart ?? true) this.setState({ cartOpen: true });
+  };
+
+  cartInc(index) { this.setState(s => { const cart = [...s.cart]; cart[index] = { ...cart[index], qty: cart[index].qty + 1 }; return { cart }; }); }
+  cartDec(index) { this.setState(s => { const cart = [...s.cart]; if (cart[index].qty <= 1) return { cart: cart.filter((_, i) => i !== index) }; cart[index] = { ...cart[index], qty: cart[index].qty - 1 }; return { cart }; }); }
+  cartRemove(index) { this.setState(s => ({ cart: s.cart.filter((_, i) => i !== index) })); }
+
+  sizesForCategory(category) {
+    return (category === 'Jeans & Denim' || category === 'Pantalones') ? this.denimSizes : this.sizes;
+  }
+
+  sizesForProduct(p) {
+    return p.sizesOverride || this.sizesForCategory(p.category);
+  }
+
+  buildSizeChips(selectedSize, onSelect, sizeList) {
+    return (sizeList || this.sizes).map(label => {
+      const sel = selectedSize === label;
+      return {
+        label,
+        onClick: () => onSelect(label),
+        style: `flex:1;padding:8px 0;text-align:center;font-size:11px;font-weight:700;border-radius:3px;cursor:pointer;transition:all .18s ease;transform:scale(${sel ? 1.06 : 1});background:${sel ? '#5C1220' : '#fff'};color:${sel ? '#fff' : '#5C1220'};border:1px solid ${sel ? '#5C1220' : '#d1d5db'};`,
+      };
+    });
+  }
+
+  cardData(p) {
+    const quickSize = this.state.quickSize[p.id] || null;
+    const wished = !!this.state.wishlist[p.id];
+    const imgs = p.images || [];
+    const idx = Math.min(this.state.imageIndex[p.id] || 0, Math.max(imgs.length - 1, 0));
+    const photo = imgs[idx] ? encodeURI(imgs[idx]) : null;
+    const bg = photo ? `url("${photo}") center/cover no-repeat` : 'repeating-linear-gradient(135deg,#e5e7eb 0 10px,#eceef1 10px 20px)';
+    const hasMultiple = imgs.length > 1;
+    const dots = imgs.map((_, i) => ({ style: `width:5px;height:5px;border-radius:50%;background:${i === idx ? '#fff' : 'rgba(255,255,255,0.5)'};transition:background .2s ease;`, onClick: (e) => this.setImage(p.id, i, e) }));
+    const sizeList = this.sizesForProduct(p);
+    const selColor = this.state.quickColor[p.id] || null;
+    const colorSwatches = (p.colors || []).map(c => {
+      const sel = selColor === c.name;
+      return {
+        hex: c.hex, name: c.name, onClick: () => this.setQuickColor(p.id, c.name),
+        style: `width:18px;height:18px;border-radius:50%;background:${c.hex};border:2px solid ${sel ? '#8C2F3D' : 'rgba(0,0,0,0.15)'};display:inline-block;cursor:pointer;transition:transform .15s ease;transform:scale(${sel ? 1.15 : 1});`,
+      };
+    });
+    return {
+      id: p.id, name: p.name, badge: p.badge, badgeBg: p.badgeBg, category: p.category,
+      priceFmt: this.fmt(p.price), imgLabel: p.imgLabel, showLabel: !photo,
+      imageStyle: `position:relative;aspect-ratio:1/1;background:${bg};display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease;`,
+      heartFill: wished ? '#8C2F3D' : 'none', heartStroke: wished ? '#8C2F3D' : '#5C1220',
+      onOpen: () => this.goPDP(p.id),
+      toggleWish: () => this.toggleWish(p.id),
+      onAdd: () => this.quickAdd(p.id),
+      hasColors: colorSwatches.length > 0, colorSwatches,
+      hasGallery: hasMultiple, dots,
+      prevImg: (e) => this.cycleImage(p.id, imgs.length, -1, e),
+      nextImg: (e) => this.cycleImage(p.id, imgs.length, 1, e),
+      sizeChips: this.buildSizeChips(quickSize, (sz) => this.setQuickSize(p.id, sz), sizeList),
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const isHome = s.view === 'home', isCatalog = s.view === 'catalog', isPdp = s.view === 'pdp';
+    const isSearch = s.view === 'search', isFavorites = s.view === 'favorites';
+    const isProductGrid = isCatalog || isSearch || isFavorites;
+    const homeProducts = this.products.map(p => this.cardData(p));
+
+    let catFiltered, catalogTitleText, emptyMessage;
+    if (isSearch) {
+      const q = s.searchQuery.trim().toLowerCase();
+      catFiltered = q ? this.products.filter(p => p.name.toLowerCase().includes(q)) : this.products;
+      catalogTitleText = q ? `RESULTADOS PARA "${s.searchQuery}"` : 'BUSCAR PRODUCTOS';
+      emptyMessage = 'No encontramos productos con ese nombre.';
+    } else if (isFavorites) {
+      catFiltered = this.products.filter(p => s.wishlist[p.id]);
+      catalogTitleText = 'MIS FAVORITOS';
+      emptyMessage = 'Todavía no agregaste favoritos. Tocá el corazón en un producto.';
+    } else {
+      catFiltered = this.products.filter(p => {
+        if (s.catalogFilter === 'Todos') return true;
+        if (s.catalogFilter === 'Novedades') return p.badge === 'NEW' || p.badge === 'HOT DROP';
+        if (s.catalogFilter === 'Sale') return false;
+        return p.category === s.catalogFilter;
+      });
+      catalogTitleText = s.catalogFilter === 'Todos' ? 'TODOS LOS PRODUCTOS' : s.catalogFilter.toUpperCase();
+      emptyMessage = 'Próximamente nuevos descuentos. Volvé pronto.';
+    }
+    const catalogProducts = catFiltered.map(p => this.cardData(p));
+
+    const catalogChips = this.categories.map(cat => {
+      const sel = cat === s.catalogFilter;
+      return {
+        label: cat, onClick: () => this.goCatalog(cat),
+        style: `flex:0 0 auto;padding:8px 14px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;cursor:pointer;transition:all .2s ease;border:1px solid ${sel ? '#5C1220' : '#e5e7eb'};background:${sel ? '#5C1220' : '#fff'};color:${sel ? '#fff' : '#5C1220'};`,
+      };
+    });
+
+    let pdp = null;
+    if (isPdp) {
+      const p = this.products.find(x => x.id === s.selectedId) || this.products[0];
+      const imgs = p.images || [];
+      const pdpIdx = Math.min(this.state.imageIndex['pdp_' + p.id] || 0, Math.max(imgs.length - 1, 0));
+      const mainPhoto = imgs[pdpIdx] ? encodeURI(imgs[pdpIdx]) : null;
+      const mainBg = mainPhoto ? `url("${mainPhoto}") center/cover no-repeat` : 'repeating-linear-gradient(135deg,#e5e7eb 0 12px,#eceef1 12px 24px)';
+      const thumbs = imgs.map((src, i) => ({
+        style: `width:56px;height:56px;background:url("${encodeURI(src)}") center/cover no-repeat;cursor:pointer;${i === pdpIdx ? 'border:2px solid #5C1220;' : ''}`,
+        onClick: () => this.setImage('pdp_' + p.id, i),
+      }));
+      const hasGallery = imgs.length > 1;
+      const prevImg = () => this.cycleImage('pdp_' + p.id, imgs.length, -1);
+      const nextImg = () => this.cycleImage('pdp_' + p.id, imgs.length, 1);
+      const sizeList = this.sizesForProduct(p);
+      const selColorPdp = s.pdpColor;
+      const colorSwatches = (p.colors || []).map(c => {
+        const sel = selColorPdp === c.name;
+        return {
+          hex: c.hex, name: c.name, onClick: () => this.setState({ pdpColor: c.name }),
+          style: `width:24px;height:24px;border-radius:50%;background:${c.hex};border:2px solid ${sel ? '#8C2F3D' : 'rgba(0,0,0,0.15)'};display:inline-block;cursor:pointer;transition:transform .15s ease;transform:scale(${sel ? 1.15 : 1});`,
+        };
+      });
+      pdp = {
+        id: p.id, name: p.name, badge: p.badge, badgeBg: p.badgeBg, category: p.category,
+        priceFmt: this.fmt(p.price), imgLabel: p.imgLabel, showLabel: !mainPhoto,
+        imageStyle: `position:relative;aspect-ratio:4/5;background:${mainBg};display:flex;align-items:center;justify-content:center;overflow:hidden;`,
+        thumbs, hasGallery, prevImg, nextImg,
+        descList: p.desc.map(t => ({ text: t })),
+        hasColors: colorSwatches.length > 0, colorSwatches,
+        sizeChips: this.buildSizeChips(s.pdpSize, (sz) => this.setState({ pdpSize: sz }), sizeList),
+        related: this.products.filter(x => x.id !== p.id).map(r => {
+          const rPhoto = r.images && r.images[0] ? encodeURI(r.images[0]) : null;
+          return {
+            id: r.id, name: r.name, priceFmt: this.fmt(r.price), imgLabel: r.imgLabel, showLabel: !rPhoto,
+            thumbStyle: `width:110px;height:130px;background:${rPhoto ? `url("${rPhoto}") center/cover no-repeat` : 'repeating-linear-gradient(135deg,#e5e7eb 0 9px,#eceef1 9px 18px)'};display:flex;align-items:center;justify-content:center;margin-bottom:6px;`,
+            onOpen: () => this.goPDP(r.id),
+          };
+        }),
+      };
+    }
+
+    const cartLines = s.cart.map((c, i) => {
+      const p = this.products.find(x => x.id === c.productId);
+      return {
+        name: p.name, size: c.size, qty: c.qty, lineTotalFmt: this.fmt(this.lineTotal(p, c.qty)),
+        inc: () => this.cartInc(i), dec: () => this.cartDec(i), remove: () => this.cartRemove(i),
+      };
+    });
+    const cartCount = s.cart.reduce((a, c) => a + c.qty, 0);
+    const cartSubtotal = s.cart.reduce((a, c) => { const p = this.products.find(x => x.id === c.productId); return a + (p ? this.lineTotal(p, c.qty) : 0); }, 0);
+
+    const paymentStyle = (active) => `flex:1;padding:10px 0;text-align:center;font-size:11.5px;font-weight:700;border-radius:4px;cursor:pointer;transition:all .18s ease;background:${active ? '#5C1220' : '#fff'};color:${active ? '#fff' : '#5C1220'};border:1px solid ${active ? '#5C1220' : '#d1d5db'};`;
+
+    const menuLinks = [
+      { label: 'Novedades', onClick: () => this.goCatalog('Novedades') },
+      { label: 'Jeans & Denim', onClick: () => this.goCatalog('Jeans & Denim') },
+      { label: 'Tops & Corsets', onClick: () => this.goCatalog('Tops & Corsets') },
+      { label: 'Pantalones', onClick: () => this.goCatalog('Pantalones') },
+      { label: 'Conjuntos', onClick: () => this.goCatalog('Conjuntos') },
+      { label: 'Sale', onClick: () => this.goCatalog('Sale') },
+    ];
+
+    const nightEditPieces = this.products.map(p => ({ name: p.name, imgLabel: p.imgLabel, onOpen: () => this.goPDP(p.id) }));
+    const shopTheLook = this.products.map(p => ({ imgLabel: `flatlay: ${p.name.toLowerCase()} + accesorios`, onOpen: () => this.goPDP(p.id) }));
+
+    const menuTransform = s.menuOpen ? 'translateX(0%)' : 'translateX(-100%)';
+    const cartTransform = s.cartOpen ? 'translateX(0%)' : 'translateX(100%)';
+    const menuBackdropOpacity = s.menuOpen ? 1 : 0;
+    const cartBackdropOpacity = s.cartOpen ? 1 : 0;
+    const menuPE = s.menuOpen ? 'auto' : 'none';
+    const cartPE = s.cartOpen ? 'auto' : 'none';
+    const toastOpacity = s.toastMsg ? 1 : 0;
+    const toastTranslateY = s.toastMsg ? '0px' : '10px';
+
+    return {
+      isHome, isCatalog, isPdp, isNotPdp: !isPdp,
+      isSearch, isFavorites, isProductGrid,
+      isBackView: isPdp || isSearch || isFavorites, isMenuView: isHome || isCatalog,
+      searchQuery: s.searchQuery, onSearchChange: this.onSearchChange, goSearch: this.goSearch, goFavorites: this.goFavorites,
+      homeProducts, catalogProducts, catalogChips,
+      catalogTitle: catalogTitleText,
+      catalogCount: catalogProducts.length,
+      catalogEmpty: catalogProducts.length === 0, catalogHasItems: catalogProducts.length > 0,
+      emptyMessage,
+      pdp, pdpQty: s.pdpQty,
+      cartLines, cartCount, hasCartItems: cartCount > 0,
+      cartSubtotalFmt: this.fmt(cartSubtotal), cartIsEmpty: s.cart.length === 0, cartHasItems: s.cart.length > 0,
+      checkoutName: s.checkoutName, checkoutPhone: s.checkoutPhone,
+      onNameChange: this.onNameChange, onPhoneChange: this.onPhoneChange,
+      paymentEfectivoStyle: paymentStyle(s.checkoutPayment === 'Efectivo'),
+      paymentTransferenciaStyle: paymentStyle(s.checkoutPayment === 'Transferencia'),
+      setPaymentEfectivo: this.setPaymentEfectivo, setPaymentTransferencia: this.setPaymentTransferencia,
+      submitOrder: this.submitOrder,
+      clubPhone: s.clubPhone, onClubPhoneChange: this.onClubPhoneChange, joinClub: this.joinClub,
+      infoOpen: s.infoOpen, infoTitle: s.infoTitle, infoBody: s.infoBody, closeInfo: this.closeInfo,
+      infoAbout: () => this.showInfo('Sobre nosotros', 'Somos una marca fundada en 2018. Vendemos ropa nueva y ropa de segunda mano en buen estado.'),
+      infoSustain: () => this.showInfo('Sustentabilidad', 'Llevamos años vendiendo ropa de segunda mano, fomentando el reciclaje y el consumo consciente.'),
+      infoContact: () => this.showInfo('Contacto', 'WhatsApp: +595 974 301 727\nSandra Solís, propietaria.'),
+      infoSizeGuide: () => this.showInfo('Guía de talles', 'Consultanos por WhatsApp y te asesoramos con tu talle.'),
+      infoShipping: () => this.showInfo('Envíos', 'Hacemos envíos a todo el país.'),
+      infoReturns: () => this.showInfo('Cambios y devoluciones', 'No se aceptan cambios ni devoluciones.'),
+      menuOpen: s.menuOpen, cartOpen: s.cartOpen, menuLinks,
+      nightEditPieces, shopTheLook,
+      toastVisible: !!s.toastMsg, toastMsg: s.toastMsg || '',
+      menuTransform, cartTransform, menuBackdropOpacity, cartBackdropOpacity, menuPE, cartPE,
+      toastOpacity, toastTranslateY,
+      goHome: this.goHome, goDenim: () => this.goCatalog('Jeans & Denim'), goTops: () => this.goCatalog('Tops & Corsets'),
+      goBack: this.goBack, toggleMenu: this.toggleMenu, closeMenu: this.closeMenu, toggleCart: this.toggleCart, closeCart: this.closeCart,
+      incQty: this.incQty, decQty: this.decQty, addPdpToCart: this.addPdpToCart,
+    };
+  }
+}
+</script>
+</body>
+</html>
